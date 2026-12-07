@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Kontext Machine</title>
+<meta name="description" content="The privacy policy of the KontextMachine internal tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;600&display=swap">
+<style>
+/* The same Ink and Teal theme as the home page, for a page of text. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --muted: #4a5250;
+  --primary: #00594e;
+  --display: "Inter Tight", Inter, system-ui, sans-serif;
+  --sans: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0f0f; --ink: #f5f7f6; --muted: #b4c0bd; --primary: #3fd4b8; }
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: light-dark(#ffffff, #0a0f0f);
+    --ink: light-dark(#0a0a0a, #f5f7f6);
+    --muted: light-dark(#4a5250, #b4c0bd);
+    --primary: light-dark(#00594e, #3fd4b8);
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+}
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+header { padding: 24px 0 clamp(24px, 4vw, 48px); }
+.home { font: 800 17px/1.4 var(--display); color: var(--ink); text-decoration: none; }
+h1 {
+  margin: clamp(24px, 5vw, 48px) 0 0;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+  font: 800 clamp(32px, 6vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+main { flex: 1; max-width: 68ch; padding-bottom: 48px; }
+h2 { margin: 32px 0 8px; font: 600 17px/1.4 var(--sans); }
+p { margin: 0 0 12px; }
+a { color: var(--primary); overflow-wrap: anywhere; }
+code { font-size: 15px; }
+.updated { margin-top: 32px; color: var(--muted); font-size: 13px; }
+footer { padding: 16px 0 24px; font-size: 13px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="/">Kontext Machine</a>
+    <h1>Privacy policy — KontextMachine internal tools</h1>
+  </header>
+
+  <main>
+    <p>KontextMachine runs internal tools for its own staff, for example the km-agent dashboard. These tools are not open to the public.</p>
+
+    <h2>Data from Google</h2>
+    <p>With the permission of the account owner, km-agent reads data of the YouTube channels that KontextMachine owns. It uses the read-only scopes <code>yt-analytics.readonly</code> and <code>youtube.readonly</code>. It reads channel statistics, video statistics and daily analytics. It does not read data of other users, and it cannot change a channel.</p>
+
+    <h2>Storage</h2>
+    <p>km-agent keeps the OAuth token in Google Cloud Secret Manager. It shows the statistics on a private dashboard for KontextMachine staff. It does not sell, share or transfer the data to a third party, and it does not use the data for ads.</p>
+
+    <h2>Limited Use</h2>
+    <p>The use of data from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>Revoke access</h2>
+    <p>The account owner can revoke the access at any time at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:keunwoopark.524@gmail.com">keunwoopark.524@gmail.com</a></p>
+
+    <p class="updated">Last update: <time datetime="2026-12-07">2026-12-07</time></p>
+  </main>
+
+  <footer>© 2026 Kontext Machine</footer>
+</div>
+</body>
+</html>
