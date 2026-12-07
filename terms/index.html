@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of service — Kontext Machine</title>
+<meta name="description" content="The terms of service of the KontextMachine internal tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;600&display=swap">
+<style>
+/* The same Ink and Teal theme as the home page, for a page of text. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --muted: #4a5250;
+  --primary: #00594e;
+  --display: "Inter Tight", Inter, system-ui, sans-serif;
+  --sans: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0f0f; --ink: #f5f7f6; --muted: #b4c0bd; --primary: #3fd4b8; }
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: light-dark(#ffffff, #0a0f0f);
+    --ink: light-dark(#0a0a0a, #f5f7f6);
+    --muted: light-dark(#4a5250, #b4c0bd);
+    --primary: light-dark(#00594e, #3fd4b8);
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+}
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+header { padding: 24px 0 clamp(24px, 4vw, 48px); }
+.home { font: 800 17px/1.4 var(--display); color: var(--ink); text-decoration: none; }
+h1 {
+  margin: clamp(24px, 5vw, 48px) 0 0;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+  font: 800 clamp(32px, 6vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+main { flex: 1; max-width: 68ch; padding-bottom: 48px; }
+h2 { margin: 32px 0 8px; font: 600 17px/1.4 var(--sans); }
+p { margin: 0 0 12px; }
+a { color: var(--primary); overflow-wrap: anywhere; }
+code { font-size: 15px; }
+.updated { margin-top: 32px; color: var(--muted); font-size: 13px; }
+footer { padding: 16px 0 24px; font-size: 13px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="/">Kontext Machine</a>
+    <h1>Terms of service — KontextMachine internal tools</h1>
+  </header>
+
+  <main>
+    <p>The KontextMachine internal tools, for example the km-agent dashboard, are for use by KontextMachine staff only. Access needs an account that KontextMachine approves.</p>
+    <p>The tools show business data of KontextMachine services. A user must not copy the data out of the company, and must not use the tools for any other purpose.</p>
+    <p>KontextMachine can change or stop the tools at any time. The tools come "as is", with no warranty.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:keunwoopark.524@gmail.com">keunwoopark.524@gmail.com</a></p>
+
+    <p class="updated">Last update: <time datetime="2026-12-07">2026-12-07</time></p>
+  </main>
+
+  <footer>© 2026 Kontext Machine</footer>
+</div>
+</body>
+</html>
