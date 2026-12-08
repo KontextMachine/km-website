@@ -397,7 +397,8 @@ what to do next, in ASD-STE100 style.
 ## Components
 
 - **Ruled list**: a list of links between `ruled-list-rule` lines of 2px. Each row
-  holds a name and a short detail in `primary`. On hover or focus, the row takes
+  holds a name and a short detail in `primary`. A row can also hold a one-line
+  description under the name, in `text-muted`. On hover or focus, the row takes
   the `primary` fill and the `on-primary` text. The brand site lists its services
   this way.
 - **Sidebar**: the service list of the console. The current page uses
