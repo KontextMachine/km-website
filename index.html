@@ -113,9 +113,12 @@ footer {
 }
 footer a { color: var(--primary); }
 
+/* Below 800px, the widest row does not fit on one line with the hover padding. */
+@media (max-width: 800px) {
+  .services a { flex-direction: column; }
+}
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
-  .services a { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .services a { transition: none; }
