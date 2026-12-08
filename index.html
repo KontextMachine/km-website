@@ -21,18 +21,20 @@
   color-scheme: light dark;
   --bg: #ffffff;
   --ink: #0a0a0a;
+  --muted: #4a5250;
   --primary: #00594e;
   --on-primary: #ffffff;
   --display: "Inter Tight", Inter, system-ui, sans-serif;
   --sans: Inter, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0a0f0f; --ink: #f5f7f6; --primary: #3fd4b8; --on-primary: #0a0f0f; }
+  :root { --bg: #0a0f0f; --ink: #f5f7f6; --muted: #b4c0bd; --primary: #3fd4b8; --on-primary: #0a0f0f; }
 }
 @supports (color: light-dark(#000, #fff)) {
   :root {
     --bg: light-dark(#ffffff, #0a0f0f);
     --ink: light-dark(#0a0a0a, #f5f7f6);
+    --muted: light-dark(#4a5250, #b4c0bd);
     --primary: light-dark(#00594e, #3fd4b8);
     --on-primary: light-dark(#ffffff, #0a0f0f);
   }
@@ -91,7 +93,9 @@ main { flex: 1; padding-bottom: 48px; }
   text-decoration: none;
   transition: background-color 120ms ease-out, color 120ms ease-out, padding 120ms ease-out;
 }
+.service { display: flex; flex-direction: column; gap: 4px; }
 .name { font: 600 clamp(20px, 3vw, 28px)/1.2 var(--sans); letter-spacing: -0.01em; }
+.desc { font-size: 15px; color: var(--muted); }
 .url { font-size: 15px; color: var(--primary); overflow-wrap: anywhere; }
 .services a:hover,
 .services a:focus-visible {
@@ -100,8 +104,8 @@ main { flex: 1; padding-bottom: 48px; }
   padding-inline: 16px;
   outline: none;
 }
-.services a:hover .url,
-.services a:focus-visible .url { color: var(--on-primary); }
+.services a:hover :is(.desc, .url),
+.services a:focus-visible :is(.desc, .url) { color: var(--on-primary); }
 
 footer {
   padding: 16px 0 24px;
@@ -109,6 +113,10 @@ footer {
 }
 footer a { color: var(--primary); }
 
+/* Below 800px, the widest row does not fit on one line with the hover padding. */
+@media (max-width: 800px) {
+  .services a { flex-direction: column; }
+}
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
 }
@@ -125,10 +133,10 @@ footer a { color: var(--primary); }
 
   <main>
     <ul class="services">
-      <li><a href="https://www.zelok.social"><span class="name">Zelok</span><span class="url">www.zelok.social</span></a></li>
-      <li><a href="https://www.highmixware.com"><span class="name">Highmixware</span><span class="url">www.highmixware.com</span></a></li>
-      <li><a href="https://www.matna.space"><span class="name">Matna</span><span class="url">www.matna.space</span></a></li>
-      <li><a href="https://www.zelkovajs.com"><span class="name">ZelkovaJS</span><span class="url">www.zelkovajs.com</span></a></li>
+      <li><a href="https://www.zelok.social"><span class="service"><span class="name">Zelok</span><span class="desc">A social reading platform.</span></span><span class="url">www.zelok.social</span></a></li>
+      <li><a href="https://www.highmixware.com"><span class="service"><span class="name">Highmixware</span><span class="desc">Business process consulting and custom software, from one team.</span></span><span class="url">www.highmixware.com</span></a></li>
+      <li><a href="https://www.matna.space"><span class="service"><span class="name">Matna</span><span class="desc">Collect places from map links, and vote on where to meet.</span></span><span class="url">www.matna.space</span></a></li>
+      <li><a href="https://www.zelkovajs.com"><span class="service"><span class="name">ZelkovaJS</span><span class="desc">A framework for AI agent workflows in TypeScript.</span></span><span class="url">www.zelkovajs.com</span></a></li>
     </ul>
   </main>
 
