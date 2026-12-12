@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="en" href="https://www.kontextmachine.com/privacy/">
+<link rel="alternate" hreflang="ko" href="https://www.kontextmachine.com/ko/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://www.kontextmachine.com/privacy/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침 — 콘텍스트머신</title>
+<meta name="description" content="콘텍스트머신 내부 도구의 개인정보 처리방침.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+/* The same Ink and Teal theme as the home page, for a page of text. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --muted: #4a5250;
+  --primary: #00594e;
+  --display: "Inter Tight", Pretendard, "Noto Sans KR", Inter, system-ui, sans-serif;
+  --sans: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0f0f; --ink: #f5f7f6; --muted: #b4c0bd; --primary: #3fd4b8; }
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: light-dark(#ffffff, #0a0f0f);
+    --ink: light-dark(#0a0a0a, #f5f7f6);
+    --muted: light-dark(#4a5250, #b4c0bd);
+    --primary: light-dark(#00594e, #3fd4b8);
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+}
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+header { padding: 0 0 clamp(24px, 4vw, 48px); }
+.home { font: 800 17px/1.4 var(--display); color: var(--ink); text-decoration: none; }
+h1 {
+  margin: clamp(24px, 5vw, 48px) 0 0;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+  font: 800 clamp(32px, 6vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+main { flex: 1; max-width: 68ch; padding-bottom: 48px; }
+h2 { margin: 32px 0 8px; font: 600 17px/1.4 var(--sans); }
+p { margin: 0 0 12px; }
+a { color: var(--primary); overflow-wrap: anywhere; }
+code { font-size: 15px; }
+.updated { margin-top: 32px; color: var(--muted); font-size: 13px; }
+footer { padding: 16px 0 24px; font-size: 13px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+.top { display: flex; align-items: center; gap: 16px; min-height: 44px; padding-top: 12px; }
+.lang { margin-left: auto; display: flex; gap: 16px; font-size: 13px; }
+.lang a, .lang span { display: inline-flex; align-items: center; min-height: 44px; }
+.lang a { color: var(--primary); }
+.lang span { font-weight: 600; }
+/* Korean text breaks a line only between words. */
+:lang(ko) { word-break: keep-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <a class="home" href="/ko/">콘텍스트머신</a>
+      <nav class="lang" aria-label="Language / 언어"><a href="/privacy/" hreflang="en" lang="en">English</a><span lang="ko" aria-current="page">한국어</span></nav>
+    </div>
+    <h1>개인정보 처리방침 — 콘텍스트머신 내부 도구</h1>
+  </header>
+
+  <main>
+    <p>콘텍스트머신은 자사 직원을 위한 내부 도구를 운영합니다. km-agent 대시보드가 그 예입니다. 이 도구는 일반에 공개되지 않습니다.</p>
+
+    <h2>Google 데이터</h2>
+    <p>km-agent는 계정 소유자의 허락을 받아, 콘텍스트머신이 소유한 YouTube 채널의 데이터를 읽습니다. 읽기 전용 범위인 <code>yt-analytics.readonly</code>와 <code>youtube.readonly</code>를 사용합니다. 채널 통계, 동영상 통계, 일별 분석 데이터를 읽습니다. 다른 사용자의 데이터는 읽지 않으며, 채널을 변경할 수 없습니다.</p>
+
+    <h2>보관</h2>
+    <p>km-agent는 OAuth 토큰을 Google Cloud Secret Manager에 보관합니다. 통계는 콘텍스트머신 직원용 비공개 대시보드에 표시합니다. 데이터를 제3자에게 판매, 공유, 전송하지 않으며, 광고에 사용하지 않습니다.</p>
+
+    <h2>제한적 사용</h2>
+    <p>Google API에서 받은 데이터의 사용은 제한적 사용(Limited Use) 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 따릅니다.</p>
+
+    <h2>접근 권한 철회</h2>
+    <p>계정 소유자는 언제든지 <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>에서 접근 권한을 철회할 수 있습니다.</p>
+
+    <h2>문의</h2>
+    <p><a href="mailto:keunwoopark.524@gmail.com">keunwoopark.524@gmail.com</a></p>
+
+    <p class="updated">최종 수정일: <time datetime="2026-12-07">2026-12-07</time></p>
+  </main>
+
+  <footer>© 2026 콘텍스트머신</footer>
+</div>
+</body>
+</html>

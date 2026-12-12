@@ -401,6 +401,9 @@ what to do next, in ASD-STE100 style.
   description under the name, in `text-muted`. On hover or focus, the row takes
   the `primary` fill and the `on-primary` text. The brand site lists its services
   this way.
+- **Language link**: the language choice at the top right of each brand site page.
+  It shows `English` and `한국어`. The current language is in `text` at weight
+  600. The other language is a link in `primary`. Each link is at least 44px high.
 - **Sidebar**: the service list of the console. The current page uses
   `sidebar-link-active`.
 - **Tile**: one metric, with `tile-label` above `tile-value`.

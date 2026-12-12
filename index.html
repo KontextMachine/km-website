@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="alternate" hreflang="en" href="https://www.kontextmachine.com/">
+<link rel="alternate" hreflang="ko" href="https://www.kontextmachine.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://www.kontextmachine.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontext Machine</title>
 <meta name="description" content="Kontext Machine and its services.">
@@ -24,8 +27,8 @@
   --muted: #4a5250;
   --primary: #00594e;
   --on-primary: #ffffff;
-  --display: "Inter Tight", Inter, system-ui, sans-serif;
-  --sans: Inter, system-ui, sans-serif;
+  --display: "Inter Tight", Pretendard, "Noto Sans KR", Inter, system-ui, sans-serif;
+  --sans: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0a0f0f; --ink: #f5f7f6; --muted: #b4c0bd; --primary: #3fd4b8; --on-primary: #0a0f0f; }
@@ -65,9 +68,9 @@ body {
   flex-direction: column;
 }
 
-header { padding: clamp(40px, 8vw, 96px) 0 clamp(24px, 4vw, 48px); }
+header { padding: 0 0 clamp(24px, 4vw, 48px); }
 h1 {
-  margin: 0;
+  margin: clamp(16px, 6vw, 72px) 0 0;
   font: 800 clamp(40px, 9vw, 88px)/1 var(--display);
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -123,20 +126,27 @@ footer a { color: var(--primary); }
 @media (prefers-reduced-motion: reduce) {
   .services a { transition: none; }
 }
+.top { display: flex; align-items: center; gap: 16px; min-height: 44px; padding-top: 12px; }
+.lang { margin-left: auto; display: flex; gap: 16px; font-size: 13px; }
+.lang a, .lang span { display: inline-flex; align-items: center; min-height: 44px; }
+.lang a { color: var(--primary); }
+.lang span { font-weight: 600; }
+/* Korean text breaks a line only between words. */
+:lang(ko) { word-break: keep-all; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <div class="top"><nav class="lang" aria-label="Language / 언어"><span lang="en" aria-current="page">English</span><a href="/ko/" hreflang="ko" lang="ko">한국어</a></nav></div>
     <h1>Kontext Machine</h1>
   </header>
 
   <main>
     <ul class="services">
-      <li><a href="https://www.zelok.social"><span class="service"><span class="name">Zelok</span><span class="desc">A social reading platform.</span></span><span class="url">www.zelok.social</span></a></li>
       <li><a href="https://www.highmixware.com"><span class="service"><span class="name">Highmixware</span><span class="desc">Business process consulting and custom software, from one team.</span></span><span class="url">www.highmixware.com</span></a></li>
+      <li><a href="https://www.zelok.social"><span class="service"><span class="name">Zelok</span><span class="desc">A social reading platform.</span></span><span class="url">www.zelok.social</span></a></li>
       <li><a href="https://www.matna.space"><span class="service"><span class="name">Matna</span><span class="desc">Collect places from map links, and vote on where to meet.</span></span><span class="url">www.matna.space</span></a></li>
-      <li><a href="https://www.zelkovajs.com"><span class="service"><span class="name">ZelkovaJS</span><span class="desc">A framework for AI agent workflows in TypeScript.</span></span><span class="url">www.zelkovajs.com</span></a></li>
     </ul>
   </main>
 
