@@ -270,8 +270,14 @@ Follow these steps for each issue.
    deletes the branch on `origin` and in the local checkout. It also releases the
    claim and closes the issue.
 
+The `delete-merged-branch` workflow also deletes the branch on `origin` after the merge.
+It keeps `staging` and `main`. It also keeps a branch that got a commit after the merge.
+
 If the user asks you to keep a branch, do not run `scripts/finish-pr`. Do not run it
 for a pull request that another agent or another task owns.
+
+The `delete-merged-branch` workflow does not know which branch to keep. If the user
+asks you to keep a branch, push it to `origin` again after the workflow ends.
 
 Merge a task pull request when all its required checks pass and the last review
 decision is to merge. You do not need a request from the user. If the user asks you

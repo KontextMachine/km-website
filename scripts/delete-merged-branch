@@ -1,0 +1,27 @@
+#!/bin/sh
+# Delete the branch of a merged pull request on origin.
+# Usage: scripts/delete-merged-branch <branch> <head-sha>
+# The workflow .github/workflows/delete-merged-branch.yml runs this script. It never
+# deletes staging or main. It also keeps a branch that moved after the merge.
+set -e
+[ $# -eq 2 ] || { sed -n '3p' "$0" >&2; exit 2; }
+branch=$1 head=$2
+case "$branch" in
+  main|staging) echo "delete-merged-branch: $branch is a long-lived branch. Keep it."; exit 0 ;;
+esac
+line=$(git ls-remote origin "refs/heads/$branch")
+if [ -z "$line" ]; then
+  echo "delete-merged-branch: $branch is already absent."
+  exit 0
+fi
+if [ "${line%%[!0-9a-f]*}" != "$head" ]; then
+  echo "delete-merged-branch: $branch holds commits that the pull request does not. Keep it."
+  exit 0
+fi
+# The lease refuses the deletion if a push moves the branch after the check above.
+if ! git push -q --force-with-lease="refs/heads/$branch:$head" origin --delete "refs/heads/$branch"; then
+  # scripts/finish-pr possibly deleted the branch at the same moment.
+  line=$(git ls-remote origin "refs/heads/$branch")
+  [ -z "$line" ] || exit 1
+fi
+echo "delete-merged-branch: deleted $branch."
