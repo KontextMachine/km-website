@@ -21,5 +21,5 @@ fi
 # The lease refuses the deletion if a push moves the branch after the check above.
 git push -q --force-with-lease="refs/heads/$branch:$head" origin --delete "refs/heads/$branch" ||
   # scripts/finish-pr possibly deleted the branch at the same moment.
-  [ -z "$(git ls-remote origin "refs/heads/$branch")" ]
+  { line=$(git ls-remote origin "refs/heads/$branch") && [ -z "$line" ]; }
 echo "delete-merged-branch: deleted $branch."
