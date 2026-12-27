@@ -533,6 +533,20 @@ class DeleteMergedBranch(Repo):
     def test_absent_branch_passes(self):
         self.delete("feat/7-a", self.head("staging"))
 
+    def test_failed_deletion_passes_only_if_the_branch_is_absent(self):
+        # The stub answers the first call, fails the push, then gives the second answer.
+        stub = self.tmp / "bin/git"
+        for answer, passes in (("exit 0", True), ("exit 1", False), ("echo abc x", False)):
+            stub.write_text(f"""#!/bin/sh
+case $1 in push) touch "{self.tmp}/pushed"; exit 1 ;; esac
+[ -e "{self.tmp}/pushed" ] || {{ echo "abc x"; exit 0; }}
+{answer}
+""")
+            stub.chmod(0o755)
+            (self.tmp / "pushed").unlink(missing_ok=True)
+            result = self.git(["sh", "scripts/delete-merged-branch", "feat/7-a", "abc"])
+            self.assertEqual(result.returncode == 0, passes, answer)
+
 
 if __name__ == "__main__":
     unittest.main()

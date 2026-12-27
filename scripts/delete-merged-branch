@@ -19,7 +19,9 @@ if [ "${line%%[!0-9a-f]*}" != "$head" ]; then
   exit 0
 fi
 # The lease refuses the deletion if a push moves the branch after the check above.
-git push -q --force-with-lease="refs/heads/$branch:$head" origin --delete "refs/heads/$branch" ||
+if ! git push -q --force-with-lease="refs/heads/$branch:$head" origin --delete "refs/heads/$branch"; then
   # scripts/finish-pr possibly deleted the branch at the same moment.
-  { line=$(git ls-remote origin "refs/heads/$branch") && [ -z "$line" ]; }
+  line=$(git ls-remote origin "refs/heads/$branch")
+  [ -z "$line" ] || exit 1
+fi
 echo "delete-merged-branch: deleted $branch."
