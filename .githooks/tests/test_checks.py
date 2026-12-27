@@ -507,5 +507,32 @@ class FinishPr(Repo):
         self.assertIn("refs/heads/fix/7-a", self.git("git ls-remote origin", check=True).stdout)
 
 
+class DeleteMergedBranch(Repo):
+    def delete(self, branch, sha):
+        result = self.git(["sh", "scripts/delete-merged-branch", branch, sha])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return self.git("git ls-remote --heads origin", check=True).stdout
+
+    def test_merged_branch_is_deleted(self):
+        for branch in ("feat/7-a", "hotfix/8-b", "wip", "claude/main"):
+            self.git(f"git push -q --no-verify origin staging:refs/heads/{branch}", check=True)
+            self.assertNotIn(f"refs/heads/{branch}\n", self.delete(branch, self.head("staging")))
+
+    def test_main_and_staging_stay(self):
+        self.git("git push -q --no-verify origin staging:main", check=True)
+        for branch in ("main", "staging"):
+            self.assertIn(f"refs/heads/{branch}\n", self.delete(branch, self.head("staging")))
+
+    def test_branch_with_a_later_commit_stays(self):
+        merged = self.head("staging")
+        self.git("git checkout -q -b feat/7-a", check=True)
+        self.git("git commit -q --no-verify --allow-empty -m later", check=True)
+        self.git("git push -q --no-verify origin feat/7-a", check=True)
+        self.assertIn("refs/heads/feat/7-a", self.delete("feat/7-a", merged))
+
+    def test_absent_branch_passes(self):
+        self.delete("feat/7-a", self.head("staging"))
+
+
 if __name__ == "__main__":
     unittest.main()
